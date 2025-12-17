@@ -1,0 +1,75 @@
+<view class="container">
+
+<view class="game-container">
+
+    <view class="status-bar">
+        <text class="title">Verbal Memory</text>
+        <view class="timer">
+            {{gameState === 'finished' ? '挑战结束' : '当前得分: ' + score}}
+        </view>
+    </view>
+
+    <view class="scoreboard">
+        <view class="score-item">
+            <view class="score-value">{{score}}</view>
+            <view class="score-label">本次得分</view>
+        </view>
+        <view class="score-item">
+            <view class="score-value" style="color: #FACC15;">{{score}}</view>
+            <view class="score-label">当前词汇数</view>
+        </view>
+         <view class="score-item">
+            <view class="score-value">{{bestRecord > 0 ? bestRecord : '--'}}</view>
+            <view class="score-label">最佳(高)</view>
+        </view>
+    </view>
+
+    <view id="game-area" class="game-area">
+        
+        <block wx:if="{{gameState === 'playing'}}">
+            <view class="word-display-area">
+                <text class="current-word">{{currentWord}}</text>
+                
+                <view class="action-buttons">
+                    <button class="action-btn seen-btn"
+                            data-action="seen"
+                            bindtap="handleAnswer">
+                        已见
+                    </button>
+                    <button class="action-btn new-btn" 
+                            data-action="new"
+                            bindtap="handleAnswer">
+                        新词
+                    </button>
+                </view>
+            </view>
+        </block>
+
+        <view class="overlay" wx:if="{{gameState !== 'playing'}}">
+            
+            <block wx:if="{{gameState === 'ready'}}">
+                <text class="overlay-title">词汇记忆训练</text>
+                <view class="overlay-message">
+                    每次显示一个词汇，你需要判断它是否是之前出现过的。
+                    <view style="margin-top:20rpx; font-size:28rpx; color:#aaa;">评分标准：正确识别的词汇数量 (越高越好)</view>
+                </view>
+                <button class="primary-btn" bindtap="startGame">开始测试</button>
+            </block>
+
+            <block wx:elif="{{gameState === 'finished'}}">
+                <text class="overlay-title" style="font-size: 56rpx;">挑战失败</text>
+                <view class="overlay-message">
+                    <view class="result-text">本次成绩: <text class="result-highlight">{{score}}</text> 词</view>
+                    <view class="result-text" wx:if="{{bestRecord > 0}}">您的最佳记录: <text style="font-weight:bold;">{{bestRecord}}</text> 词</view>
+                    <view class="result-text" style="font-size: 30rpx; color: #ddd; margin-top: 20rpx;">
+                      您在分数达到 {{score}} 时，对词汇“{{currentWord}}”的判断出错。
+                    </view>
+                </view>
+                <button class="primary-btn" bindtap="startGame">再次挑战</button>
+            </block>
+        </view>
+        </view>
+
+</view>
+
+</view>

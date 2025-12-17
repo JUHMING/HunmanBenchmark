@@ -1,0 +1,256 @@
+/* pages/reactionTimeStats/reactionTimeStats.wxss */
+
+/* 1. 继承主页的渐变背景并强制占满全屏高度 */
+page {
+  background: linear-gradient(to bottom, #1a50a3 0%, #3a82e8 40%, #e0eaff 100%);
+  height: 100vh; /* 确保 page 占满视口高度 */
+  min-height: 100vh;
+}
+
+/* 2. 确保 scroll-view 占满 page 的高度 */
+.container-scroll {
+  height: 100%; /* scroll-view 必须有明确高度，这里继承 page 的 100vh */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.reaction-stats-container {
+  padding: 30rpx;
+  background-color: transparent;
+}
+
+/* 通用毛玻璃卡片样式 (glass-card) */
+.glass-card {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(8rpx);
+  backdrop-filter: blur(8rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 20rpx;
+  /* 统一 box-shadow 样式 */
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15); 
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+  color: white;
+}
+
+/* 颜色辅助类 */
+.color-primary {
+  color: #ffd700;
+}
+.color-excellent {  /* 绿色 */
+  color: #28a745; 
+  font-weight: bold;
+}
+.color-good {       /* 浅蓝色 */
+  color: #17a2b8; 
+}
+.color-average {    /* 黄色 */
+  color: #ffc107; 
+}
+.color-slow {       /* 橙色 */
+  color: #fd7e14; 
+}
+.color-very-slow {  /* 红色 */
+  color: #dc3545; 
+}
+
+
+/* 统计卡片样式 (stats-card) */
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid rgba(255, 255, 255, 0.4);
+  margin-bottom: 20rpx;
+}
+
+.stats-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.attempts-count {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+.stats-summary {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-item {
+  flex: 1;
+  padding: 10rpx 0;
+}
+
+.stat-value {
+  font-size: 60rpx;
+  font-weight: 900;
+  display: block;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  opacity: 0.9;
+  display: block;
+  margin-top: 5rpx;
+}
+
+.stat-separator {
+  width: 1rpx;
+  height: 100rpx;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* --- 历史趋势图 (Chart Section) 样式 --- */
+.chart-section {
+    /* 核心修复辅助：确保父容器在正常文档流中 */
+    position: relative; 
+    z-index: 10; /* 确保它有层级，不被其他组件遮挡 */
+    
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-title {
+    font-size: 32rpx;
+    font-weight: bold;
+    color: white;
+    display: block;
+    margin-bottom: 20rpx;
+    padding-bottom: 10rpx;
+    border-bottom: 1rpx solid rgba(255, 255, 255, 0.4);
+}
+
+.chart-placeholder {
+    /* 核心修复辅助：确保其在正常文档流中 */
+    position: relative; 
+    
+    /* 确保 chart-placeholder 有明确的高度，用于承载图表 */
+    width: 100%;
+    height: 400rpx; /* 必须设置一个明确的高度 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 移除冗余的背景色，让 ec-canvas 填充 */
+    /* background-color: rgba(255, 255, 255, 0.1); */ 
+    border-radius: 10rpx;
+    color: white;
+    font-size: 28rpx;
+    opacity: 0.8;
+}
+
+/* ec-canvas 组件本身 */
+ec-canvas {
+  width: 100%;
+  height: 100%;
+  
+  /* 解决图表不跟随滚动问题的**最终 CSS 修复** */
+  /* 强制回归文档流，这是最高的 CSS 优先级 */
+  position: static !important;
+  z-index: auto !important;
+}
+
+
+/* --- 标准参照 (Standard Section) --- */
+.standard-data-section {
+    /* 使用普通的白色卡片样式，以便在浅色背景上显示 */
+    background-color: white;
+    border-radius: 20rpx;
+    padding: 30rpx;
+    box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+    color: #333;
+    margin-bottom: 30rpx;
+}
+
+.standard-table .table-header,
+.standard-table .table-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 15rpx 0;
+    font-size: 28rpx;
+    align-items: center;
+}
+
+.standard-table .table-header {
+    color: #666;
+    font-weight: 500;
+    border-bottom: 1rpx solid #e0e0e0;
+}
+
+.standard-table .table-row {
+    border-bottom: 1rpx solid #f7f7f7;
+}
+
+.header-level, .row-level { flex: 2; font-weight: bold; }
+.header-range, .row-range { flex: 3; text-align: center; font-family: monospace; font-size: 30rpx;}
+.header-desc, .row-desc { flex: 4; text-align: right; color: #333; font-size: 26rpx;}
+
+.disclaimer-note {
+    font-size: 22rpx;
+    color: #999;
+    margin-top: 20rpx;
+    text-align: right;
+    padding-top: 10rpx;
+    border-top: 1rpx dashed #eee;
+}
+
+/* --- 历史记录列表 (history-section) --- */
+.history-section {
+  background-color: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.history-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 20rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 15rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f7f7f7;
+  align-items: center;
+}
+
+.record-score {
+  font-size: 32rpx;
+  color: #3b82f6;
+  font-weight: bold;
+}
+
+.record-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.no-records {
+  text-align: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

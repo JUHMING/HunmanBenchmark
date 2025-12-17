@@ -1,0 +1,227 @@
+/* 统一使用 rpx 和符合 UI 风格的样式，与 Aim Trainer 保持一致 */
+
+.container {
+  background: linear-gradient(180deg, #4A76CD 0%, #304e8d 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 1200rpx;
+  background-color: rgba(255, 255, 255, 0.1);
+  min-height: 800rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 20rpx 50rpx rgba(0, 0, 0, 0.2);
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  color: white;
+  position: relative; 
+}
+
+/* 状态栏 - 与 Aim Trainer 一致 */
+.status-bar {
+  padding: 20rpx;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 15rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-bar .title {
+  font-size: 44rpx; /* 匹配 Aim Trainer 标题大小 */
+  font-weight: bold;
+  color: #FACC15; /* 匹配 Aim Trainer 标题颜色 */
+}
+
+.status-bar .timer {
+  font-family: monospace;
+  font-size: 36rpx; /* 匹配 Aim Trainer 计时器大小 */
+  font-weight: bold;
+  color: #ffffff; /* 匹配 Aim Trainer 计时器颜色 */
+}
+
+/* 记分板 - 与 Aim Trainer 一致 */
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 30rpx 10rpx; /* 匹配 Aim Trainer padding */
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.score-item {
+  flex: 1;
+  text-align: center;
+}
+
+.score-value {
+  font-size: 40rpx; /* 匹配 Aim Trainer 分数大小 */
+  font-weight: bold;
+  margin-bottom: 0rpx;
+}
+
+.score-label {
+  font-size: 24rpx; /* 匹配 Aim Trainer 标签大小 */
+  color: #ccc; /* 匹配 Aim Trainer 标签颜色 */
+  margin-top: 5rpx;
+}
+
+/* 游戏核心区域 - 与 Aim Trainer 一致 */
+.game-area {
+  flex-grow: 1;
+  position: relative; /* 确保内部 overlay 相对其定位 */
+  border-radius: 20rpx;
+  background-color: rgba(0, 0, 0, 0.2); /* 匹配 Aim Trainer 背景 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column; 
+  min-height: 600rpx;
+}
+
+/* 词汇显示区域 */
+.word-display-area {
+    text-align: center;
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    padding: 50rpx 30rpx;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.current-word {
+    font-size: 80rpx;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 80rpx; /* 与按钮分隔 */
+    display: block;
+    width: 90%;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* 动作按钮组 */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 600rpx;
+    gap: 40rpx;
+}
+
+.action-btn {
+    flex: 1;
+    font-weight: bold;
+    /* 匹配 Aim Trainer 按钮字号和高度 */
+    font-size: 32rpx; 
+    line-height: 88rpx;
+    height: 88rpx;
+    padding: 0 0;
+    border-radius: 44rpx; /* 半圆角 */
+    box-shadow: 0 4rpx 15rpx rgba(0, 0, 0, 0.3);
+    transition: all 0.1s;
+    color: white; /* 默认白色字体 */
+    border: none;
+}
+
+.action-btn::after {
+    border: none;
+}
+
+.action-btn:active {
+    transform: scale(0.98);
+    opacity: 0.9;
+}
+
+.seen-btn {
+    /* 红色强调，表示旧事物 */
+    background-color: #ef4444; 
+}
+
+.new-btn {
+    /* 蓝色强调，表示新事物 */
+    background-color: #3b82f6; 
+}
+
+
+/* 覆盖层 (开始/结束) - 仅覆盖 game-area */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 20rpx; /* 继承 game-area 的圆角 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  text-align: center;
+  padding: 40rpx;
+}
+
+.overlay-title {
+  font-size: 64rpx;
+  font-weight: 800;
+  margin-bottom: 20rpx;
+  color: #FACC15;
+}
+
+.overlay-message {
+  font-size: 32rpx;
+  color: #ddd;
+  margin-bottom: 60rpx;
+  line-height: 1.5;
+}
+
+.result-text {
+  margin-top: 15rpx;
+  font-size: 36rpx;
+}
+
+/* 突出显示结果值 */
+.result-highlight {
+  color: #FACC15;
+  font-weight: bold;
+  font-size: 44rpx; /* 匹配 Aim Trainer 结果强调字号 */
+}
+
+/* 按钮样式 - 统一 Aim Trainer primary-btn */
+.primary-btn {
+  background-color: #FACC15;
+  color: #1e3a8a; /* 深蓝色文本 */
+  font-weight: bold;
+  font-size: 40rpx;
+  line-height: 88rpx;
+  height: 88rpx;
+  padding: 0 60rpx;
+  border-radius: 44rpx;
+  box-shadow: 0 10rpx 20rpx rgba(250, 202, 21, 0.5);
+  transition: all 0.2s;
+  border: none;
+  margin-top: 20rpx;
+}
+
+.primary-btn::after {
+  border: none;
+}
+
+.primary-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

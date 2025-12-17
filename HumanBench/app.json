@@ -1,0 +1,41 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/dashboard/dashboard",
+    "pages/reactionTime/reactionTime",
+    "pages/reactionTimeStats/reactionTimeStats",
+    "pages/sequenceMemory/sequenceMemory",
+    "pages/aimTrainer/aimTrainer",
+    "pages/numberMemory/numberMemory",
+    "pages/verbalMemory/verbalMemory",
+    "pages/chimpTest/chimpTest",
+    "pages/sequenceMemoryStats/sequenceMemoryStats",
+    "pages/visualMemory/visualMemory",
+    "pages/typing/typing"
+  ],
+  "window": {
+    "navigationBarTitleText": "Human Benchmark",
+    "navigationBarTextStyle": "white",
+    "navigationBarBackgroundColor": "#3b82f6",
+    "backgroundColor": "#f7f7f7",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "color": "#9CA3AF",
+    "selectedColor": "#FFFFFF",
+    "backgroundColor": "#3a82e8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "测试"
+      },
+      {
+        "pagePath": "pages/dashboard/dashboard",
+        "text": "分析"
+      }
+    ]
+  }
+}

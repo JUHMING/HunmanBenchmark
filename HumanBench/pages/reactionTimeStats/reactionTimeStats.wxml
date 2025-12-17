@@ -1,0 +1,104 @@
+<wxs module="util" src="../../utils/util.wxs"></wxs>
+
+<scroll-view class="container-scroll reaction-stats-container" scroll-y="true" enhanced>
+
+    <view class="stats-card glass-card">
+        <view class="stats-header">
+            <text class="stats-title">{{testName}} 表现分析</text>
+            <text class="attempts-count">总次数: {{stats.totalAttempts}}</text>
+        </view>
+
+        <view class="stats-summary">
+            <view class="stat-item">
+                <text class="stat-value color-primary">{{stats.bestScore}}</text>
+                <text class="stat-label">最佳 ({{unit}})</text>
+            </view>
+            <view class="stat-separator"></view>
+            <view class="stat-item">
+                <text class="stat-value">{{stats.averageScore}}</text>
+                <text class="stat-label">平均 ({{unit}})</text>
+            </view>
+        </view>
+    </view>
+    
+    <view class="chart-section glass-card">
+        <text class="chart-title">历史成绩趋势 ({{unit}})</text>
+        <view class="chart-placeholder">
+            <ec-canvas 
+                id="my-chart" 
+                canvas-id="my-line-chart"
+                ec="{{ec}}"
+                wx:if="{{stats.totalAttempts >= 2 && isChartReady}}"
+            ></ec-canvas>
+
+            <view wx:else class="no-chart-data">
+                <text>{{stats.totalAttempts < 2 ? '至少需要 2 次记录才能绘制趋势图' : '暂无记录'}}</text>
+            </view>
+        </view>
+    </view>
+
+
+    <view class="standard-section glass-card">
+        <text class="standard-title">全球反应时间参考标准</text>
+        <view class="standard-table">
+            <view class="table-row table-header">
+                <text class="header-level">等级</text>
+                <text class="header-range">范围 (ms)</text>
+                <text class="header-desc">描述</text>
+            </view>
+            <view class="table-row">
+                <text class="row-level color-excellent">极佳</text>
+                <text class="row-range"> &lt; 150</text>
+                <text class="row-desc">职业玩家级别</text>
+            </view>
+            <view class="table-row">
+                <text class="row-level color-great">优秀</text>
+                <text class="row-range">150 ~ 200</text>
+                <text class="row-desc">高于普通人</text>
+            </view>
+            <view class="table-row">
+                <text class="row-level color-average">平均</text>
+                <text class="row-range">200 ~ 250</text>
+                <text class="row-desc">普通人平均水平</text>
+            </view>
+            <view class="table-row">
+                <text class="row-level color-slow">较慢</text>
+                <text class="row-range">250 ~ 300</text>
+                <text class="row-desc">低于平均水平</text>
+            </view>
+            <view class="table-row">
+                <text class="row-level color-very-slow">很慢</text>
+                <text class="row-range"> &gt; 300</text>
+                <text class="row-desc">显著慢于平均</text>
+            </view>
+        </view>
+        <view class="disclaimer-note">
+            <text>注：此标准为参考值，实际反应时间受设备和环境影响。</text>
+        </view>
+    </view>
+
+
+    <view class="history-section">
+        <text class="history-title">历史记录</text>
+
+        <view class="history-list">
+            <view class="record-header" wx:if="{{stats.totalAttempts > 0}}">
+                <text class="header-score">成绩 ({{unit}})</text>
+                <text class="header-time">时间</text>
+            </view>
+
+            <view wx:if="{{stats.totalAttempts > 0}}">
+                <block wx:for="{{records}}" wx:for-item="record" wx:key="timestamp">
+                    <view class="record-item">
+                        <text class="record-score">{{record.score}}</text>
+                        <text class="record-time">{{util.formatTime(record.timestamp)}}</text>
+                    </view>
+                </block>
+            </view>
+
+            <view wx:else class="no-records-message">
+                <text>暂无历史记录，快去完成几次测试吧！</text>
+            </view>
+        </view>
+    </view>
+</scroll-view>

@@ -1,0 +1,75 @@
+<view class="container" bindtap="focusInput">
+  
+  <view class="bg-decoration"></view>
+
+  <view class="stats-header glass-card">
+    <view class="stat-item">
+      <text class="stat-value">{{WPM}}</text>
+      <text class="stat-label">WPM</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{accuracy}}%</text>
+      <text class="stat-label">准确率</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value {{timeLeft <= 10 ? 'time-warning' : ''}}">{{timeLeft}}s</text>
+      <text class="stat-label">剩余时间</text>
+    </view>
+  </view>
+
+  <view class="source-info" wx:if="{{currentArticle}}">
+    <text class="source-author">Source: {{currentArticle.author}}</text>
+    <text class="source-badge">{{currentArticle.difficulty}}</text>
+  </view>
+
+  <view class="typing-area glass-card">
+    
+    <view class="start-hint" wx:if="{{!isRunning && !isFinished && typedText.length === 0}}">
+      <text class="hint-text">点击屏幕或键盘开始</text>
+    </view>
+
+    <view class="text-content {{!isRunning && !isFinished && typedText.length === 0 ? 'dimmed' : ''}}">
+      <block wx:for="{{targetText}}" wx:key="index">
+        <text 
+          class="char {{charStatuses[index]}} {{index === typedText.length ? 'cursor-active' : ''}}"
+        >{{item}}</text>
+      </block>
+    </view>
+  </view>
+
+  <input 
+      class="hidden-input" 
+      bindinput="handleInput"
+      focus="{{inputFocus}}" 
+      value="{{typedText}}"
+      maxlength="{{targetText.length}}"
+      type="text"
+      confirm-type="done"
+  />
+
+  <view class="control-area">
+    <button wx:if="{{isRunning}}" class="action-btn stop-btn" catchtap="finishTest">停止</button>
+    <button wx:if="{{isFinished}}" class="action-btn restart-btn" catchtap="resetTest">下一条</button>
+    <button wx:if="{{!isRunning && !isFinished && typedText.length > 0}}" class="action-btn restart-btn" catchtap="resetTest">重置</button>
+  </view>
+
+  <view class="modal-overlay" wx:if="{{isFinished}}">
+    <view class="modal-card glass-card">
+      <text class="modal-title">Result</text>
+      <view class="result-grid">
+        <view class="result-item">
+          <text class="res-val">{{finalWPM}}</text>
+          <text class="res-lbl">WPM</text>
+        </view>
+        <view class="result-item">
+          <text class="res-val">{{accuracy}}%</text>
+          <text class="res-lbl">Accuracy</text>
+        </view>
+      </view>
+      <button class="modal-btn primary" catchtap="resetTest">Next Text</button>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "ec-canvas": "../../ec-canvas/ec-canvas"
+  },
+  "navigationBarTitleText": "Reaction Time 分析",
+  "navigationBarTextStyle": "white",
+  "navigationBarBackgroundColor": "#3b82f6"
+}

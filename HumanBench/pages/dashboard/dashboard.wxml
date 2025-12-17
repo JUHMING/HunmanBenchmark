@@ -1,0 +1,70 @@
+<!-- pages/dashboard/dashboard.wxml -->
+
+<!-- 使用 scroll-view 占满全屏，实现流畅滚动 -->
+
+<scroll-view class="container-scroll" scroll-y="true" bounce="false" enhanced>
+
+<!-- 顶部缓冲 -->
+<view class="scroll-buffer"></view>
+
+<!-- 1. 顶部标题栏 -->
+<view class="header-title">
+    <text>我的认知表现</text>
+</view>
+
+<!-- 2. 列表内容容器，用于管理列表项的左右边距 -->
+<view class="dashboard-container">
+
+    <!-- 列表头部/表头 -->
+    <view class="list-header glass-card">
+        <text class="header-col-test">类别</text>
+        <text class="header-col-stats">详情</text>
+        <view class="header-col-score">
+            <text>最好成绩</text>
+        </view>
+    </view>
+
+    <!-- 成绩列表 -->
+    <view class="scores-list">
+        <block wx:for="{{tests}}" wx:for-item="test" wx:key="id">
+            <view class="list-item glass-card">
+
+                <!-- 类别 (左侧) - 垂直布局 -->
+                <view class="item-col-test">
+                    <image class="test-icon" src="{{test.image}}" mode="aspectFit"></image>
+                    <text class="test-name">{{test.name}}</text>
+                </view>
+
+                <!-- 查看详情按钮 (中间) -->
+                <view class="item-col-stats">
+                    <button 
+                        class="stats-button" 
+                        data-id="{{test.id}}"
+                        bindtap="viewStats"
+                    >
+                        分析
+                    </button>
+                </view>
+
+                <!-- 最好成绩 (右侧) - 调整结构以实现左对齐 -->
+                <view class="item-col-score">
+                    <view class="score-container">
+                        <text class="best-score {{test.scoreInfo.score === 'N/A' ? 'text-light' : 'text-bold'}}">
+                            {{test.scoreInfo.score}}
+                        </text>
+                        <text class="score-unit text-light">
+                            {{test.scoreInfo.unit}}
+                        </text>
+                    </view>
+                </view>
+
+            </view>
+        </block>
+    </view>
+
+</view>
+
+<!-- 底部缓冲 -->
+<view class="scroll-buffer-bottom"></view>
+
+</scroll-view>

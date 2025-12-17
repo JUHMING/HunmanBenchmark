@@ -1,0 +1,213 @@
+/* pages/visualMemory/index.wxss */
+/* 统一使用 rpx 和符合 UI 风格的样式 */
+
+.container {
+  background: linear-gradient(180deg, #4A76CD 0%, #304e8d 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+.game-container {
+  width: 100%;
+  max-width: 1200rpx;
+  background-color: rgba(255, 255, 255, 0.1);
+  min-height: 800rpx;
+  border-radius: 30rpx;
+  box-shadow: 0 20rpx 50rpx rgba(0, 0, 0, 0.2);
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 30rpx;
+  color: white;
+  position: relative;
+}
+
+/* 状态栏 */
+.status-bar {
+  padding: 20rpx;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 15rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #FACC15;
+}
+
+.timer {
+  font-family: monospace;
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 记分板 */
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 30rpx 10rpx;
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 15rpx rgba(0, 0, 0, 0.1);
+}
+
+.score-item {
+  flex: 1;
+}
+
+.score-value {
+  font-size: 40rpx;
+  font-weight: bold;
+}
+
+.score-label {
+  font-size: 24rpx;
+  color: #ccc;
+  margin-top: 5rpx;
+}
+
+/* 游戏区域 */
+.game-area {
+  flex-grow: 1;
+  position: relative;
+  border-radius: 20rpx;
+  background-color: rgba(0, 0, 0, 0.2);
+  min-height: 600rpx;
+  overflow: hidden;
+  display: flex; /* 确保 memory-board 居中 */
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- 视觉记忆核心样式 --- */
+.memory-board {
+  display: grid;
+  width: 90%; /* 控制面板的宽度 */
+  max-width: 700rpx; /* 最大宽度 */
+  aspect-ratio: 1 / 1; /* 保持正方形 */
+  gap: 8rpx;
+  padding: 10rpx;
+}
+
+.cell {
+  /* 基础单元格样式，即使没有方块也占据空间 */
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background-color 0.1s;
+}
+
+.cell-memory {
+  /* 记忆方块的特殊样式，在记忆阶段显示 */
+  background-color: #6366f1; /* 默认蓝色 */
+  box-shadow: 0 0 10rpx rgba(99, 102, 241, 0.5);
+}
+
+.cell-clicked {
+  /* 用户点击后的反馈样式 */
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.click-icon {
+    font-size: 50rpx;
+    font-weight: bold;
+    position: absolute;
+}
+
+.correct {
+    color: #4CAF50; /* 绿色 */
+}
+
+.error {
+    color: #F44336; /* 红色 */
+}
+
+/* --- 覆盖层样式 (复用 Aim Trainer) --- */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  text-align: center;
+  padding: 40rpx;
+}
+
+.overlay-title {
+  font-size: 64rpx;
+  font-weight: 800;
+  margin-bottom: 20rpx;
+  color: #FACC15;
+}
+
+.overlay-message {
+  font-size: 32rpx;
+  color: #ddd;
+  margin-bottom: 60rpx;
+  line-height: 1.5;
+}
+
+.result-text {
+  margin-top: 15rpx;
+  font-size: 36rpx;
+}
+
+.result-highlight {
+  color: #FACC15;
+  font-weight: bold;
+  font-size: 44rpx;
+}
+
+/* 3-2-1 倒计时大数字样式 */
+.countdown-large {
+  font-size: 180rpx;
+  font-weight: 900;
+  color: #FACC15;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 按钮样式 */
+.primary-btn {
+  background-color: #FACC15;
+  color: #1e3a8a;
+  font-weight: bold;
+  font-size: 40rpx;
+  line-height: 88rpx;
+  height: 88rpx;
+  padding: 0 60rpx;
+  border-radius: 44rpx;
+  box-shadow: 0 10rpx 20rpx rgba(250, 202, 21, 0.5);
+  transition: background-color 0.1s;
+  border: none;
+}
+
+.primary-btn:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

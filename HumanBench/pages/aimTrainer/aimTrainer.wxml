@@ -1,0 +1,76 @@
+<!-- 主容器 -->
+<view class="container">
+    <view class="game-container">
+        <!-- 头部/状态区域 -->
+        <view class="status-bar">
+            <text class="title">Aim Trainer</text>
+            <!-- 游戏剩余时间倒计时 -->
+            <view class="timer">剩余: {{displayTime}}s</view>
+        </view>
+
+        <!-- 记分板 -->
+        <view class="scoreboard">
+            <view class="score-item">
+                <view class="score-value">{{score}}</view>
+                <view class="score-label">击中</view>
+            </view>
+            <view class="score-item">
+                <view class="score-value">{{misses}}</view>
+                <view class="score-label">失误</view>
+            </view>
+            <!-- 核心指标：平均耗时 -->
+            <view class="score-item">
+                <view class="score-value" style="color: #FACC15;">{{avgTime}}ms</view>
+                <view class="score-label">平均耗时</view>
+            </view>
+             <!-- 最佳记录 -->
+            <view class="score-item">
+                <view class="score-value">{{bestRecord > 0 ? bestRecord + 'ms' : '--'}}</view>
+                <view class="score-label">最佳(快)</view>
+            </view>
+        </view>
+
+        <!-- 游戏区域 -->
+        <view id="game-area" class="game-area" bindtap="handleMiss">
+            
+            <!-- 目标 -->
+            <view 
+                wx:for="{{targets}}" 
+                wx:key="id" 
+                wx:if="{{item.visible}}"
+                class="target" 
+                style="left: {{item.x}}; top: {{item.y}};" 
+                data-id="{{item.id}}" 
+                catchtap="handleHit"
+            >
+            </view>
+
+            <!-- 覆盖层：处理 准备、结算 两种状态 -->
+            <view class="overlay" wx:if="{{gameState !== 'playing'}}">
+                
+                <!-- 准备开始状态 -->
+                <block wx:if="{{gameState === 'ready'}}">
+                    <text class="overlay-title">瞄准训练</text>
+                    <view class="overlay-message">
+                        在 {{GAME_DURATION}} 秒内，以最快速度击中目标！
+                        <view style="margin-top:20rpx; font-size:28rpx; color:#aaa;">评分标准：平均击中耗时 (越低越好)</view>
+                    </view>
+                    <!-- 按钮直接绑定到 startGame -->
+                    <button class="primary-btn" bindtap="startGame">开始游戏</button>
+                </block>
+
+                <!-- 游戏结束状态 -->
+                <block wx:elif="{{gameState === 'finished'}}">
+                    <text class="overlay-title" style="font-size: 56rpx;">游戏结束</text>
+                    <view class="overlay-message">
+                        <view class="result-text">平均击中耗时: <text class="result-highlight">{{avgTime}} ms</text></view>
+                        <view class="result-text">击中: <text style="font-weight:bold;">{{score}}</text> | 失误: <text style="font-weight:bold;">{{misses}}</text></view>
+                    </view>
+                    <!-- 按钮直接绑定到 startGame -->
+                    <button class="primary-btn" bindtap="startGame">再玩一次</button>
+                </block>
+            </view>
+            
+        </view>
+    </view>
+</view>

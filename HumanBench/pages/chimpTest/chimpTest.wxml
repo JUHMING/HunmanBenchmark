@@ -1,0 +1,86 @@
+<!-- 主容器 -->
+<view class="container">
+    <view class="game-container">
+        <!-- 头部/状态区域 -->
+        <view class="status-bar">
+            <!-- 标题 -->
+            <text class="title">Chimp Test</text>
+            <!-- 游戏状态提示 -->
+            <view class="level-info">
+                {{displayStateText}}
+            </view>
+        </view>
+
+        <!-- 记分板 -->
+        <view class="scoreboard">
+            <view class="score-item">
+                <view class="score-value">{{currentN}}</view>
+                <view class="score-label">当前数字量 (N)</view>
+            </view>
+            <view class="score-item">
+                <!-- 用户需要点击的下一个数字 -->
+                <view class="score-value" style="color: #FACC15;">{{nextNumberToClick}}</view>
+                <view class="score-label">下一个目标</view>
+            </view>
+            <!-- 最佳记录：最高通过的 N 值 -->
+            <view class="score-item">
+                <view class="score-value">{{bestRecord > 0 ? bestRecord : '--'}}</view>
+                <view class="score-label">历史最高</view>
+            </view>
+        </view>
+
+        <!-- 游戏区域 -->
+        <view id="game-area" class="game-area" bindtap="handleAreaTap">
+            
+            <!-- 目标点（数字） -->
+            <view 
+                wx:for="{{targets}}" 
+                wx:key="number" 
+                class="target-spot {{item.status === 'failed' ? 'target-failed' : ''}} {{item.status === 'correct' ? 'target-correct' : ''}}" 
+                style="left: {{item.x}}; top: {{item.y}}; width: {{TARGET_SIZE_RPX}}rpx; height: {{TARGET_SIZE_RPX}}rpx;" 
+                data-number="{{item.number}}" 
+                catchtap="handleNumberClick"
+            >
+                <text class="target-number {{item.isHidden ? 'hidden' : 'visible'}}">{{item.number}}</text>
+            </view>
+
+            <!-- 记忆倒计时提示 (Recall Phase) -->
+            <!-- 仅在 recall 阶段且没有目标时显示 -->
+            <view class="recall-message" wx:if="{{gameState === 'recall' && targets.length > 0}}">
+                <text class="message-text">请按顺序点击数字 {{nextNumberToClick}} 开始...</text>
+            </view>
+
+
+            <!-- 记忆阶段倒计时覆盖层 -->
+            <view class="memorizing-prompt" wx:if="{{gameState === 'memorizing'}}">
+                <view class="status-message">记住数字...</view>
+                <view class="countdown-large">{{memorizeCountdown}}</view>
+            </view>
+
+            <!-- 覆盖层：处理 准备、结算 两种状态 -->
+            <view class="overlay" wx:if="{{gameState === 'ready' || gameState === 'finished'}}">
+                
+                <!-- 准备开始状态 -->
+                <block wx:if="{{gameState === 'ready'}}">
+                    <text class="overlay-title">黑猩猩测试</text>
+                    <view class="overlay-message">
+                        依次点击屏幕上的隐藏数字点（从 1 开始）。
+                        <view style="margin-top:20rpx; font-size:28rpx; color:#aaa;">目标：记住并成功点击尽可能多的数字 (N)</view>
+                    </view>
+                    <button class="primary-btn" bindtap="startGame">开始测试 (N=4)</button>
+                </block>
+
+                <!-- 游戏结束状态 -->
+                <block wx:elif="{{gameState === 'finished'}}">
+                    <text class="overlay-title" style="font-size: 56rpx;">测试失败</text>
+                    <view class="overlay-message">
+                        <view class="result-text">您成功记住了 <text class="result-highlight">{{currentN - 1}}</text> 个数字</view>
+                        <view class="result-text">历史最高: <text style="font-weight:bold;">{{bestRecord}}</text></view>
+                    </view>
+                    <button class="primary-btn" bindtap="startGame">再试一次</button>
+                </block>
+            </view>
+            
+        </view>
+    </view>
+</view>

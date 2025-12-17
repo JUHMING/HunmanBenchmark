@@ -1,0 +1,33 @@
+<!-- 使用 scroll-view 占满全屏 -->
+<scroll-view class="container-scroll" scroll-y="true" bounce="false" enhanced>
+  <!-- 顶部缓冲，防止滑到头颜色突兀 -->
+  <view class="scroll-buffer"></view>
+
+  <!-- 1. 头部区域 -->
+  <view class="header-section">
+      <view class="lightning-icon">
+          <text class="icon-text">⚡</text> 
+      </view>
+      <text class="title">人 类 基 准 测 试</text>
+      <text class="subtitle">Measure your abilities with brain games and cognitive tests.</text>
+  </view>
+  
+  <!-- 2. 测试卡片网格 -->
+  <view class="tests-grid">
+      <block wx:for="{{tests}}" wx:for-item="test" wx:key="id">
+          <view class="test-card" 
+                data-id="{{test.id}}" 
+                bindtap="goToTest">
+              
+              <view class="icon-wrapper">
+                  <image class="card-icon-image" src="{{test.image}}" mode="aspectFit"></image>
+              </view>
+              
+              <text class="card-title">{{test.name}}</text>
+          </view>
+      </block>
+  </view>
+
+  <!-- 底部缓冲 -->
+  <view class="scroll-buffer"></view>
+</scroll-view>

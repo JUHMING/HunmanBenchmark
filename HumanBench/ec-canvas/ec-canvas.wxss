@@ -1,0 +1,6 @@
+.ec-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative; /* 关键修改 */
+  /* 移除所有 top/left/z-index 等属性 */
+}

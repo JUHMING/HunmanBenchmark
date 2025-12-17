@@ -1,0 +1,70 @@
+<view class="container" style="background: {{headerBg}};">
+    <!-- 头部区域 -->
+    <view class="header">
+        <view class="icon-circle">
+            <text class="header-icon">🧠</text>
+        </view>
+        <view class="header-text">
+            <text class="test-name">{{testName}}</text>
+            <text class="test-desc">History & Statistics</text>
+        </view>
+    </view>
+
+    <!-- 统计卡片区域 -->
+    <view class="stats-grid">
+        <view class="stat-card">
+            <text class="stat-value">{{stats.bestScore}} <text class="unit">{{unit}}</text></text>
+            <text class="stat-label">Best Level</text>
+        </view>
+        <view class="stat-card">
+            <text class="stat-value">{{stats.averageScore}} <text class="unit">{{unit}}</text></text>
+            <text class="stat-label">Average</text>
+        </view>
+        <view class="stat-card">
+            <text class="stat-value">{{stats.totalAttempts}}</text>
+            <text class="stat-label">Attempts</text>
+        </view>
+    </view>
+
+    <!-- 图表区域 -->
+    <view class="chart-container">
+        <text class="section-title">趋势图</text>
+        <view class="chart-box">
+             <block wx:if="{{isChartReady}}">
+                <ec-canvas id="my-chart" canvas-id="my-chart-multi" ec="{{ ec }}"></ec-canvas>
+            </block>
+            <block wx:else>
+                <view class="no-chart-tip">
+                    <text>进行至少 2 次测试以查看趋势图</text>
+                </view>
+            </block>
+        </view>
+    </view>
+
+    <!-- 详细历史列表 -->
+    <view class="history-list">
+        <text class="section-title">详细记录</text>
+        <block wx:if="{{records.length > 0}}">
+            <view class="record-item" wx:for="{{records}}" wx:key="timestamp">
+                <view class="record-left">
+                    <text class="record-score">{{item.score}}</text>
+                    <text class="record-unit">{{unit}}</text>
+                </view>
+                <view class="record-right">
+                    <!-- 简单的日期格式化，也可以在 JS 中处理好传过来 -->
+                    <wxs module="tools">
+                        var formatDate = function(ts) {
+                            var date = getDate(ts);
+                            return date.getFullYear() + '/' + (date.getMonth()+1) + '/' + date.getDate() + ' ' + date.getHours() + ':' + (date.getMinutes()<10?'0':'') + date.getMinutes();
+                        }
+                        module.exports.formatDate = formatDate;
+                    </wxs>
+                    <text class="record-date">{{tools.formatDate(item.timestamp)}}</text>
+                </view>
+            </view>
+        </block>
+        <block wx:else>
+            <view class="empty-tip">暂无测试记录，快去挑战吧！</view>
+        </block>
+    </view>
+</view>

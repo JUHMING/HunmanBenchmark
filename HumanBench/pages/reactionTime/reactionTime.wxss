@@ -1,0 +1,96 @@
+/* pages/reactionTime/reactionTime.wxss */
+page {
+  background-color: #f7f7f7; /* 默认页面背景 */
+}
+
+/* 全屏容器，使用 flex 居中内容 */
+.test-container {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  transition: background-color 0.01s ease-out; /* 颜色切换动画 */
+}
+
+/* 状态提示文本 */
+.instruction-text {
+  font-size: 60rpx;
+  font-weight: 700;
+  color: white; /* 文本默认白色 */
+  user-select: none;
+  padding: 0 40rpx;
+}
+
+/* 结果显示容器 */
+.result-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.score-display {
+  margin-bottom: 20rpx;
+}
+
+.best-record-text {
+  font-size: 34rpx;
+  color: white;
+  margin-bottom: 40rpx;
+  opacity: 0.9;
+}
+
+.score-value {
+  font-size: 140rpx;
+  font-weight: 900;
+  line-height: 1;
+  display: block;
+}
+
+.score-unit {
+  font-size: 40rpx;
+  font-weight: 500;
+  display: block;
+  margin-top: -10rpx;
+}
+
+.result-text {
+  font-size: 32rpx;
+  margin-bottom: 60rpx;
+}
+
+.fast-msg {
+  color: #ffc107; /* 警告色 */
+  font-weight: bold;
+  font-size: 40rpx;
+}
+
+/* 按钮样式 */
+.retry-button, .back-button {
+  width: 300rpx;
+  margin-top: 20rpx;
+  border-radius: 40rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 4rpx 6rpx rgba(0, 0, 0, 0.2);
+  transition: transform 0.1s;
+}
+
+.retry-button {
+  background-color: #ffc107; /* 突出按钮颜色 */
+  color: #333;
+}
+
+.back-button {
+  background-color: transparent;
+  border: 4rpx solid white;
+  color: white;
+}
+
+.retry-button:active, .back-button:active {
+  transform: scale(0.98);
+}

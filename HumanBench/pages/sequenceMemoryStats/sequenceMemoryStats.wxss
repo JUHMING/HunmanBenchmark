@@ -1,0 +1,188 @@
+/* 页面整体设置 */
+page {
+  background-color: #f5f7fa; /* 列表部分的背景色，头部由 gradient 覆盖 */
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding-bottom: 40rpx;
+}
+
+/* --- 头部样式 --- */
+.header {
+  padding: 40rpx 40rpx 60rpx;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.icon-circle {
+  width: 100rpx;
+  height: 100rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 30rpx;
+  backdrop-filter: blur(5px);
+}
+
+.header-icon {
+  font-size: 50rpx;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.test-name {
+  font-size: 44rpx;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.test-desc {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+/* --- 统计卡片网格 --- */
+.stats-grid {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30rpx;
+  margin-top: -40rpx; /* 让卡片上浮，压住 Header 背景 */
+  margin-bottom: 40rpx;
+}
+
+.stat-card {
+  background: white;
+  width: 30%;
+  padding: 30rpx 0;
+  border-radius: 20rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.unit {
+  font-size: 24rpx;
+  color: #888;
+  font-weight: normal;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* --- 通用标题 --- */
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  padding: 0 40rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* --- 图表容器 --- */
+.chart-container {
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+.chart-box {
+  width: 92%;
+  margin: 0 auto;
+  height: 400rpx;
+  background: white;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  position: relative; 
+  /* 配合 CSS 背景渐变，让图表看起来像是在深色背景上，或者保持白色背景 */
+  background: linear-gradient(to bottom, #4facfe 0%, #00f2fe 100%); 
+}
+
+/* 如果你想让图表背景和 ReactionTime 一样是透明/深色的，可以使用这个覆盖 */
+.chart-box {
+  background: #3a82e8; /* 纯色或渐变 */
+}
+
+ec-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.no-chart-tip {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(255,255,255,0.8);
+  font-size: 28rpx;
+}
+
+/* --- 历史列表 --- */
+.history-list {
+  width: 100%;
+  padding: 0 40rpx;
+  box-sizing: border-box;
+}
+
+.record-item {
+  background: white;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+}
+
+.record-left {
+  display: flex;
+  align-items: baseline;
+}
+
+.record-score {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.record-unit {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.record-date {
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+.empty-tip {
+  text-align: center;
+  color: #999;
+  padding: 40rpx 0;
+  font-size: 28rpx;
+}

@@ -1,0 +1,74 @@
+<view class="container">
+    <view class="game-container">
+        <view class="status-bar">
+            <text class="title">Visual Memory</text>
+            <view class="timer">等级: {{level}}</view>
+        </view>
+
+        <view class="scoreboard">
+            <view class="score-item">
+                <view class="score-value">{{correctCount}}</view>
+                <view class="score-label">正确</view>
+            </view>
+            <view class="score-item">
+                <view class="score-value">{{attempts}}</view>
+                <view class="score-label">尝试</view>
+            </view>
+            <view class="score-item">
+                <view class="score-value" style="color: #FACC15;">{{level}}</view>
+                <view class="score-label">当前等级</view>
+            </view>
+            <view class="score-item">
+                <view class="score-value">{{bestRecord > 0 ? bestRecord + ' level' : '--'}}</view>
+                <view class="score-label">最佳(高)</view>
+            </view>
+        </view>
+
+        <view id="game-area" class="game-area">
+            
+            <view class="memory-board" style="grid-template-columns: repeat({{gridSize}}, 1fr);">
+                <block wx:for="{{grid}}" wx:for-item="cell" wx:key="index">
+                    <view 
+                        class="cell {{cell.isMemory ? 'cell-memory' : ''}} {{cell.isClicked ? 'cell-clicked' : ''}}"
+                        data-index="{{index}}"
+                        bindtap="handleCellClick"
+                        style="width: {{cellWidth}}; height: {{cellWidth}};"
+                    >
+                        <view class="block" wx:if="{{cell.isMemory && phase === 'memorize'}}"></view>
+                        <block wx:if="{{cell.isClicked && phase === 'input'}}">
+                            <text wx:if="{{cell.isCorrect}}" class="click-icon correct">✓</text>
+                            <text wx:else class="click-icon error">✗</text>
+                        </block>
+                    </view>
+                </block>
+            </view>
+
+            <view class="overlay" wx:if="{{phase !== 'input'}}">
+                
+                <block wx:if="{{phase === 'ready'}}">
+                    <text class="overlay-title">视觉记忆</text>
+                    <view class="overlay-message">
+                        记住方块的位置，并在它们消失后点击它们！
+                        <view style="margin-top:20rpx; font-size:28rpx; color:#aaa;">评分标准：最高通过等级 (越高越好)</view>
+                    </view>
+                    <button class="primary-btn" bindtap="startLevel">开始</button>
+                </block>
+
+                <block wx:elif="{{phase === 'memorize'}}">
+                    <text class="countdown-large">{{memorizeCountdown}}</text>
+                    <text class="overlay-title" style="font-size:40rpx;">记忆中...</text>
+                </block>
+                
+                <block wx:elif="{{phase === 'finished'}}">
+                    <text class="overlay-title" style="font-size: 56rpx;">挑战失败</text>
+                    <view class="overlay-message">
+                        <view class="result-text">您达到了: <text class="result-highlight">{{level - 1}} 级</text></view>
+                        <view class="result-text">最高记录: <text style="font-weight:bold;">{{bestRecord}} 级</text></view>
+                    </view>
+                    <button class="primary-btn" bindtap="startLevel">再玩一次</button>
+                </block>
+            </view>
+            
+        </view>
+    </view>
+</view>

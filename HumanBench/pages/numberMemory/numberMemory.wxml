@@ -1,0 +1,81 @@
+<view class="container">
+    <view class="game-container">
+        <view class="status-bar">
+            <text class="title">Number Memory</text>
+            <view class="timer">
+                {{gameState === 'finished' ? '挑战结束' : '难度: ' + level + ' 位数'}}
+            </view>
+        </view>
+
+        <view class="scoreboard">
+            <view class="score-item">
+                <view class="score-value">{{level - 1}}</view>
+                <view class="score-label">本次等级</view>
+            </view>
+            <view class="score-item">
+                <view class="score-value" style="color: #FACC15;">{{level - 1}}</view>
+                <view class="score-label">本次记录</view>
+            </view>
+             <view class="score-item">
+                <view class="score-value">{{bestRecord > 0 ? bestRecord + '位' : '--'}}</view>
+                <view class="score-label">最佳(高)</view>
+            </view>
+        </view>
+
+        <view id="game-area" class="game-area" bindtap="handleAreaTap">
+            
+            <block wx:if="{{gameState === 'memorize'}}">
+                <view class="memorize-display">
+                    <text class="number-to-remember">{{currentNumber}}</text>
+                    <text class="timer-message">请在 {{memorizeTime}} 秒内记住</text>
+                </view>
+            </block>
+
+            <block wx:elif="{{gameState === 'input'}}">
+                <view class="input-container">
+                    <view class="input-prompt">请输入您记忆的 {{level}} 位数字</view>
+                    <input class="number-input" 
+                           type="number" 
+                           maxlength="{{level}}"
+                           value="{{userInput}}"
+                           bindinput="handleInput"
+                           focus="{{true}}"
+                           placeholder="输入数字" />
+                    <button class="primary-btn submit-btn" 
+                            bindtap="submitAnswer" 
+                            disabled="{{userInput.length !== level}}">
+                        提交
+                    </button>
+                </view>
+            </block>
+            
+            <view class="overlay" wx:if="{{gameState === 'ready' || gameState === 'finished'}}">
+                
+                <block wx:if="{{gameState === 'ready'}}">
+                    <text class="overlay-title">数字记忆训练</text>
+                    <view class="overlay-message">
+                        记住你能记住的最长数字。位数将不断增加！
+                        <view style="margin-top:20rpx; font-size:28rpx; color:#aaa;">评分标准：最高记忆位数 (越高越好)</view>
+                    </view>
+                    <button class="primary-btn" bindtap="startGame">开始测试</button>
+                </block>
+
+                <block wx:elif="{{gameState === 'finished'}}">
+                    <text class="overlay-title" style="font-size: 56rpx;">挑战失败</text>
+                    <view class="overlay-message">
+                        <view class="result-text">本次记录: <text class="result-highlight">{{level - 1}} 位</text></view>
+                        <view class="result-text" wx:if="{{bestRecord > 0}}">您的最佳记录: <text style="font-weight:bold;">{{bestRecord}} 位</text></view>
+                        <view class="result-text" style="font-size: 30rpx; color: #ddd; margin-top: 20rpx;">
+                           在挑战 {{level}} 位时失败，数字为: <text style="color: #EF4444; font-weight: bold;">{{currentNumber}}</text>
+                        </view>
+                    </view>
+                    <view class="btn-group">
+                        <button class="primary-btn" bindtap="startGame">再次挑战</button>
+                        <button class="back-btn" bindtap="backToHome">返回主页</button>
+                    </view>
+                </block>
+            </view>
+            </view>
+
+    </view>
+</view>

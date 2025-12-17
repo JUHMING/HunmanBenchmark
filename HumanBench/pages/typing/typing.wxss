@@ -1,0 +1,177 @@
+/* pages/typing/typing.wxss */
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #1a50a3 0%, #3a82e8 40%, #b4cafa 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx 30rpx;
+  box-sizing: border-box;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(12rpx);
+}
+
+/* Header 样式同前，略省略以节省篇幅，保持不变即可 */
+.stats-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 30rpx 0;
+  margin-bottom: 20rpx;
+}
+.stat-value { font-size: 48rpx; color: #fff; font-weight: 800; }
+.stat-label { font-size: 24rpx; color: rgba(255,255,255,0.8); }
+.stat-divider { width: 2rpx; height: 40rpx; background: rgba(255,255,255,0.2); }
+
+/* === 新增：来源信息 === */
+.source-info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20rpx;
+  margin-bottom: 20rpx;
+}
+.source-author { color: rgba(255,255,255,0.6); font-size: 24rpx; }
+.source-badge { 
+  background: rgba(255,255,255,0.2); 
+  padding: 4rpx 12rpx; 
+  border-radius: 8rpx; 
+  font-size: 20rpx; 
+  color: #fff; 
+}
+
+/* === 核心打字区 === */
+.typing-area {
+  width: 100%;
+  flex: 1; /* 撑满剩余空间 */
+  min-height: 500rpx;
+  padding: 40rpx;
+  box-sizing: border-box;
+  position: relative;
+  /* 点击时的反馈 */
+  transition: border-color 0.3s;
+}
+
+.typing-area:active {
+  border-color: rgba(255,255,255,0.6);
+}
+
+.text-content {
+  font-family: 'Courier New', Courier, monospace; /* 等宽字体对齐很重要 */
+  font-size: 38rpx; /* 稍微大一点，看起舒服 */
+  line-height: 1.8;
+  word-break: break-all;
+  white-space: pre-wrap; /* 保留空格的关键 */
+}
+
+.dimmed { opacity: 0.5; }
+
+.start-hint {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255,255,255,0.8);
+  font-weight: bold;
+  pointer-events: none; /* 让点击穿透到底下的 view */
+}
+
+/* === 字符状态 (UI核心优化) === */
+
+.char {
+  position: relative;
+  color: rgba(255,255,255,0.4); /* 待输入的文字默认是半透明灰 */
+  transition: color 0.1s;
+  /* 解决空格看起来像没有宽度的问题： */
+  display: inline-block; 
+  min-width: 16rpx; /* 如果是空格，强行给一个最小宽度 */
+}
+
+.char.correct {
+  color: #ffffff; /* 输入正确变为亮白色 */
+  text-shadow: 0 0 10px rgba(255,255,255,0.5); /* 加一点发光效果 */
+}
+
+.char.error {
+  color: #fca5a5; /* 错误变红 */
+  text-decoration: underline wavy #fca5a5; /* 波浪线 */
+}
+
+/* === 光标效果 === */
+/* 这是光标当前所在的字符 */
+.cursor-active {
+  background-color: rgba(255, 255, 255, 0.2); /* 字符背景微亮 */
+  color: #fff;
+  border-radius: 4rpx;
+}
+
+/* 使用伪元素模拟闪烁的光标竖线 */
+.cursor-active::before {
+  content: '';
+  position: absolute;
+  left: -2rpx;
+  top: 10%;
+  height: 80%;
+  width: 4rpx;
+  background-color: #FACC15; /* 黄色光标 */
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.hidden-input {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+}
+
+.control-area {
+  height: 120rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.action-btn {
+  background: rgba(255,255,255,0.9);
+  color: #1a50a3;
+  font-weight: bold;
+  border-radius: 40rpx;
+  padding: 0 60rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.2);
+}
+.stop-btn { color: #cf3434; }
+
+/* Modal 样式保持原样 */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.modal-card {
+  width: 80%;
+  padding: 40rpx;
+  background: #fff; /* 弹窗用纯白背景稍微清晰点 */
+  display: flex; 
+  flex-direction: column;
+  align-items: center;
+}
+.modal-title { font-size: 40rpx; font-weight: bold; color: #333; margin-bottom: 30rpx;}
+.result-grid { display: flex; width: 100%; justify-content: space-around; margin-bottom: 40rpx;}
+.result-item { display: flex; flex-direction: column; align-items: center; }
+.res-val { font-size: 50rpx; font-weight: 900; color: #1a50a3; }
+.res-lbl { color: #666; font-size: 24rpx; }
+.modal-btn { width: 100%; background: #1a50a3; color: #fff; border-radius: 40rpx;}

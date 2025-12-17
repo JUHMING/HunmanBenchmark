@@ -1,0 +1,50 @@
+/** app.wxss **/
+/* 1. 全局字体和大小 */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'Segoe UI', Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', sans-serif;
+  color: #333;
+  font-size: 32rpx; /* 基础字体大小 */
+  background-color: #f7f7f7; /* 全局背景色 */
+}
+
+/* 2. 定义全局颜色变量（方便维护） */
+/* 微信小程序推荐使用 CSS 变量（但需注意兼容性，这里用类名代替基础定义） */
+.color-primary {
+  color: #1a50a3; /* 主题蓝 */
+}
+.bg-primary {
+  background-color: #1a50a3;
+}
+
+.color-text-light {
+  color: #666; /* 浅色文本 */
+}
+
+.color-warning {
+  color: #e53935; /* 警告/New 标签红 */
+}
+
+.color-success {
+  color: #4caf50; /* 成功/通过绿 */
+}
+/* 3. 全局容器样式 */
+.container {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* 4. 辅助样式 */
+.text-center {
+  text-align: center;
+}
+
+.flex-center {
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+}

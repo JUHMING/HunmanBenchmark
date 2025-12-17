@@ -1,0 +1,72 @@
+<view class="container">
+    <block wx:if="{{currentState === 'start'}}">
+        <view class="start-screen">
+            <view class="header-section">
+                
+                <view class="title-container">
+                    <view class="lightning-icon">
+                        <text class="icon-text">🧠</text> 
+                    </view>
+                    
+                    <view class="text-group">
+                        <view class="main-title-row">
+                            <text class="title-sequence">Sequence Memory</text>
+                            <text class="subtitle-inline">Memorize the sequence of buttons that light up, then press them in order.</text>
+                        </view>
+                    </view>
+                </view>
+
+            </view>
+            
+            <view class="info-card">
+                <text class="info-title">规则</text>
+                <text class="info-content">每次成功重复序列，序列长度会增加。一旦按错，游戏结束。努力达到最高关卡！</text>
+                <text class="info-title highest-level">最高关卡: {{highestLevel}}</text>
+            </view>
+            
+            <button class="start-test-button" bindtap="enterGame">
+                开始测试
+            </button>
+        </view>
+    </block>
+
+    <block wx:if="{{currentState === 'game'}}">
+        <view class="game-screen">
+            <view class="level-panel">
+                <text class="level-text">Level: {{level}}</text>
+            </view>
+            
+            <view class="status-panel">
+                <text class="status-text">{{statusText}}</text>
+            </view>
+
+            <view class="button-grid">
+                <block wx:for="{{buttons}}" wx:for-item="btn" wx:key="id">
+                    <view  
+                        class="game-button {{btn.isLit ? 'lit' : ''}} {{btn.id === wrongButtonId ? 'wrong' : ''}} {{isSuccessFlash ? 'success-flash' : ''}}"
+                        data-id="{{btn.id}}"
+                        bindtap="handleButtonClick"
+                    >
+                    </view>
+                </block>
+            </view>
+
+            <view class="control-area">
+                <button  
+                    wx:if="{{isGameOver}}" 
+                    class="start-button" 
+                    bindtap="startGame"
+                >
+                    重新开始
+                </button>
+                <button  
+                    wx:if="{{isGameOver}}" 
+                    class="back-button" 
+                    bindtap="enterStartScreen"
+                >
+                    返回主页
+                </button>
+            </view>
+        </view>
+    </block>
+</view>

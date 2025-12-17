@@ -1,0 +1,42 @@
+<!-- pages/reactionTime/reactionTime.wxml -->
+
+<!-- 整个页面作为测试区域，点击触发状态变化 -->
+<view class="test-container {{state}}" 
+      bindtouchstart="handleTap" 
+      style="background-color: {{color}};">
+
+    <!-- 1. 结果显示区域 (仅在 state 为 'result' 时显示) -->
+    <block wx:if="{{state === 'result'}}">
+        <view class="result-box">
+            
+            <!-- 显示本次成绩 -->
+            <view class="score-display">
+                <text class="score-value">{{score}}</text>
+                <text class="score-unit">ms</text>
+            </view>
+
+            <!-- 显示文字提示 -->
+            <text wx:if="{{score > 0}}" class="result-text">你的反应时间！</text>
+            <text wx:elif="{{score === 0}}" class="result-text fast-msg">太快了！你在绿灯亮起前就点击了！</text>
+
+            <!-- ✅ 新增：显示最高记录 -->
+            <text class="best-record-text" wx:if="{{bestRecord > 0}}">
+              最高记录：{{bestRecord}} ms
+            </text>
+
+            <!-- 功能按钮 -->
+            <button class="retry-button" bindtap="startGame">再次测试</button>
+            <button class="back-button" bindtap="backToHome">返回主页</button>
+        </view>
+    </block>
+
+    <!-- 2. 状态提示文本 (在 'ready', 'wait', 'go' 状态下显示) -->
+    <block wx:else>
+        <text class="instruction-text">
+            {{ state === 'ready' ? '点击开始'
+              : state === 'wait' ? '请等待绿色'
+              : '点击！' }}
+        </text>
+    </block>
+
+</view>

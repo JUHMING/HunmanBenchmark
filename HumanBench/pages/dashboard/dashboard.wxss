@@ -1,0 +1,183 @@
+/* pages/dashboard/dashboard.wxss */
+
+/* --- 1. 整体页面背景：深蓝到浅蓝渐变 (与 index 保持一致) --- */
+page {
+  background: linear-gradient(to bottom, #1a50a3 0%, #3a82e8 40%, #b4cafa 100%);
+  min-height: 100vh;
+}
+
+/* --- 2. 容器与布局 --- */
+
+/* 新增：scroll-view 占满全屏，实现流畅滚动 */
+.container-scroll {
+  height: 100vh; /* 确保 scroll-view 占满高度 */
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 顶部/底部缓冲区域，用于视觉上平滑滚动 */
+/* 顶部缓冲配合 header-title 的 padding-top 实现留白 */
+.scroll-buffer {
+  height: 1rpx; 
+}
+.scroll-buffer-bottom {
+  height: 100rpx; /* 底部留出足够的安全空间 */
+}
+
+/* 移除 .dashboard-container 的垂直 padding，由 scroll-view 的内容负责 */
+.dashboard-container {
+  padding: 0 30rpx; /* 仅保留左右边距，移除顶部和底部边距 */
+}
+
+/* 顶部标题 - 关键修改：文本居中 */
+.header-title {
+  color: white;
+  font-size: 40rpx;
+  font-weight: bold;
+  padding-top: 100rpx; /* 留出顶部安全区域 */
+  margin-bottom: 30rpx;
+  text-align: center; /* 标题居中 */
+  padding-left: 30rpx; /* 确保水平居中不受容器影响 */
+  padding-right: 30rpx;
+}
+
+/* 列表容器：使用 Flex 布局 */
+.list-header, .list-item {
+  display: flex;
+  align-items: center;
+  /* 列表项的 padding 负责内部间距，外部的容器 padding 负责左右间距 */
+  padding: 20rpx 30rpx; 
+  margin: 0 0 15rpx 0; /* 【修改】列表项在外部容器内，移除左右 margin */
+  border-radius: 20rpx;
+  font-size: 28rpx;
+}
+
+/* 列表头样式 */
+.list-header {
+  background: rgba(255, 255, 255, 0.2); 
+  color: white;
+  font-weight: bold;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* 列表项（毛玻璃卡片）样式 */
+.list-item {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+  color: white;
+  
+  /* 毛玻璃效果 */
+  -webkit-backdrop-filter: blur(8rpx); 
+  backdrop-filter: blur(8rpx);
+  
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- 3. 列分配与对齐 --- */
+
+/* 类别 (左侧) - 宽度：40% */
+.header-col-test {
+  flex: 0 0 40%; 
+  text-align: center; /* 【修改】让表头文字“类别”居中对齐，与下面的内容一致 */
+}
+.item-col-test {
+  flex: 0 0 40%; 
+  display: flex;
+  flex-direction: column; /* 图标和名称垂直排列 */
+  align-items: center; /* 垂直居中 */
+  text-align: center;
+}
+
+/* 详情/按钮 (中间) - 宽度：30% */
+.header-col-stats, .item-col-stats {
+  flex: 0 0 30%; 
+  display: flex;
+  justify-content: center; /* 按钮居中 */
+}
+
+/* 最好成绩 (右侧) - 宽度：30% */
+/* 标题行：左对齐标题，右对齐信息图标 */
+.header-col-score {
+  flex: 0 0 30%;
+  display: flex;
+  flex-direction: row; 
+  /* 【修改】图标已移除，直接左对齐，并增加左内边距与数据行对齐 */
+  justify-content: flex-start; 
+  align-items: center;
+  text-align: left; /* 【修改】文本左对齐 */
+  padding-left: 35rpx; /* 【新增】与数据行 (.item-col-score) 保持一致的左内边距 */
+}
+
+/* 数据行：成绩和单位分开，整体左对齐 */
+.item-col-score {
+  flex: 0 0 30%;
+  display: flex;
+  /* 移除 justify-content，使其默认左对齐 */
+  align-items: center; 
+  padding-left: 50rpx; /* 【新增】增加左内边距，使其与中间列拉开距离 */
+}
+
+/* 新增：分数和单位的容器，用于垂直排列和左对齐 */
+.score-container {
+  display: flex;
+  flex-direction: column; /* 分数和单位垂直排列 */
+  align-items: flex-start; /* 【关键修改】内容左对齐 */
+}
+
+/* 类别图标 */
+.test-icon {
+  width: 60rpx; 
+  height: 60rpx;
+  margin-bottom: 5rpx; 
+  margin-right: 0; 
+  border-radius: 8rpx;
+}
+.test-name {
+  font-size: 26rpx;
+  line-height: 1.2;
+}
+
+/* 成绩文字 */
+.best-score {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-right: 0; /* 垂直布局，不需要右边距 */
+  line-height: 1.2; /* 确保分数行高 */
+}
+.score-unit {
+  font-size: 22rpx;
+  opacity: 0.8;
+  line-height: 1.2; /* 确保单位行高 */
+}
+
+/* --- 4. 详情按钮样式（去除白色背景 & 调整宽度） --- */
+.stats-button {
+  background: transparent; 
+  color: white; 
+  font-size: 24rpx;
+  padding: 8rpx 15rpx; 
+  line-height: 1; 
+  border: 1rpx solid white; 
+  border-radius: 10rpx;
+  transition: all 0.2s;
+  
+  max-width: 150rpx; 
+  box-sizing: border-box; 
+}
+
+.stats-button::after {
+  border: none;
+}
+
+.stats-button:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* 信息图标 - 已移除 */
+/* .info-icon {
+  font-size: 22rpx;
+  opacity: 0.7;
+  margin-left: 8rpx;
+} */
